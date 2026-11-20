@@ -1,5 +1,6 @@
 from .abstract_enemy import AbstractEnemy
 
+
 # гоблин - самый простой враг, без особенностей
 class Goblin(AbstractEnemy):
 

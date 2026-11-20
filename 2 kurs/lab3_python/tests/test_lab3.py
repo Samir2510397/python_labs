@@ -1,8 +1,10 @@
+import os
 import subprocess
 import sys
 import unittest
 from dataclasses import FrozenInstanceError
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from labs.lab3.camp.merchant import Merchant
 from labs.lab3.combat.event_type import EventType
@@ -141,7 +143,7 @@ class Lab3Tests(unittest.TestCase):
         hero = self.hero()
         hero.add_item(armor)
         hero.equip(armor)
-        self.assertEqual(hero.receive_hit(1), 1)
+        self.assertEqual(hero.receive_hit(1).amount, 1)
 
     def test_equipment_returns_old_item_to_inventory(self):
         hero = self.hero()
@@ -198,11 +200,14 @@ class Lab3Tests(unittest.TestCase):
 
     def test_console_creation_expedition_and_exit(self):
         root = Path(__file__).resolve().parents[1]
-        result = subprocess.run(
-            [sys.executable, '-m', 'labs.lab3.main'], cwd=root,
-            input='1\nСамир\n1\n1\n0\n', text=True,
-            encoding='utf-8', capture_output=True, timeout=10,
-        )
+        # Сохранения теста изолированы от настоящих героев пользователя.
+        with TemporaryDirectory() as directory:
+            result = subprocess.run(
+                [sys.executable, '-X', 'utf8', '-m', 'labs.lab3.main'], cwd=directory,
+                env={**os.environ, 'PYTHONPATH': str(root)},
+                input='1\nСамир\n1\n1\n1\n0\n', text=True,
+                encoding='utf-8', capture_output=True, timeout=10,
+            )
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('Самир разбивает лагерь', result.stdout)
         self.assertIn('Гоблин', result.stdout)

@@ -1,3 +1,10 @@
+Лабораторная работа 4 — проверка 20.11.2026
+Python 3.13.7, Windows
+Синтаксис Python 3.10: 87 файлов — OK
+Соответствие финальным блокам Python-практики: 42 файлов — OK
+Демонстрация: завершена, представлены все 7 паттернов — OK
+Команда: py -3 -X utf8 -m unittest discover -s tests -v
+
 test_abstract_factory_families (test_lab3.Lab3Tests.test_abstract_factory_families) ... ok
 test_builder_defaults_and_formulas (test_lab3.Lab3Tests.test_builder_defaults_and_formulas) ... ok
 test_builder_rejects_invalid_fields (test_lab3.Lab3Tests.test_builder_rejects_invalid_fields) ... ok
@@ -18,8 +25,40 @@ test_singleton_identity (test_lab3.Lab3Tests.test_singleton_identity) ... ok
 test_unknown_codes_raise (test_lab3.Lab3Tests.test_unknown_codes_raise) ... ok
 test_victory_rewards_and_death_events (test_lab3.Lab3Tests.test_victory_rewards_and_death_events) ... ok
 test_wrong_enchantment_rejected (test_lab3.Lab3Tests.test_wrong_enchantment_rejected) ... ok
+test_achievements_unlock_all_conditions_without_duplicates (test_lab4.Lab4Tests.test_achievements_unlock_all_conditions_without_duplicates) ... ok
+test_adapter_delegates_weapon_hit_and_adds_enemy_state (test_lab4.Lab4Tests.test_adapter_delegates_weapon_hit_and_adds_enemy_state) ... ok
+test_armored_dragon_applies_both_layers_of_defense (test_lab4.Lab4Tests.test_armored_dragon_applies_both_layers_of_defense) ... ok
+test_armored_enemy_handles_zero_and_rejects_negative (test_lab4.Lab4Tests.test_armored_enemy_handles_zero_and_rejects_negative) ... ok
+test_battle_records_absorption_and_evasion (test_lab4.Lab4Tests.test_battle_records_absorption_and_evasion) ... ok
+test_battle_uses_strategy_and_emits_action_events (test_lab4.Lab4Tests.test_battle_uses_strategy_and_emits_action_events) ... ok
+test_chain_armor_then_barrier_depletes_across_hits (test_lab4.Lab4Tests.test_chain_armor_then_barrier_depletes_across_hits) ... ok
+test_console_save_resume_and_journal (test_lab4.Lab4Tests.test_console_save_resume_and_journal) ... ok
+test_equipping_armor_rebuilds_defense (test_lab4.Lab4Tests.test_equipping_armor_rebuilds_defense) ... ok
+test_evasion_stops_chain_and_preserves_barrier (test_lab4.Lab4Tests.test_evasion_stops_chain_and_preserves_barrier) ... ok
+test_expedition_retains_selected_tactic (test_lab4.Lab4Tests.test_expedition_retains_selected_tactic) ... ok
+test_facade_create_duplicate_and_unknown_codes (test_lab4.Lab4Tests.test_facade_create_duplicate_and_unknown_codes) ... ok
+test_facade_defeat_persists_penalty_and_journal (test_lab4.Lab4Tests.test_facade_defeat_persists_penalty_and_journal) ... ok
+test_facade_expedition_notifies_and_persists_achievements (test_lab4.Lab4Tests.test_facade_expedition_notifies_and_persists_achievements) ... ok
+test_facade_level_up_notifies_once_in_journal (test_lab4.Lab4Tests.test_facade_level_up_notifies_once_in_journal) ... ok
+test_facade_trade_and_equipment_survive_restart (test_lab4.Lab4Tests.test_facade_trade_and_equipment_survive_restart) ... ok
+test_journal_keeps_heroes_separate_and_returns_tuple (test_lab4.Lab4Tests.test_journal_keeps_heroes_separate_and_returns_tuple) ... ok
+test_legendary_windfury_composes_damage_crit_and_rewards (test_lab4.Lab4Tests.test_legendary_windfury_composes_damage_crit_and_rewards) ... ok
+test_level_unlocks_class_defense_on_rest (test_lab4.Lab4Tests.test_level_unlocks_class_defense_on_rest) ... ok
+test_location_combines_elite_modifiers (test_lab4.Lab4Tests.test_location_combines_elite_modifiers) ... ok
+test_manor_adapts_each_weapon_from_catalog (test_lab4.Lab4Tests.test_manor_adapts_each_weapon_from_catalog) ... ok
+test_proxy_loads_lazily_once_and_keeps_object_identity (test_lab4.Lab4Tests.test_proxy_loads_lazily_once_and_keeps_object_identity) ... ok
+test_proxy_save_updates_file_and_cache (test_lab4.Lab4Tests.test_proxy_save_updates_file_and_cache) ... ok
+test_publisher_filters_events_and_unsubscribes (test_lab4.Lab4Tests.test_publisher_filters_events_and_unsubscribes) ... ok
+test_repository_missing_empty_and_invalid_files (test_lab4.Lab4Tests.test_repository_missing_empty_and_invalid_files) ... ok
+test_repository_round_trip_including_enchantments_and_achievements (test_lab4.Lab4Tests.test_repository_round_trip_including_enchantments_and_achievements) ... ok
+test_repository_updates_one_hero_and_preserves_others (test_lab4.Lab4Tests.test_repository_updates_one_hero_and_preserves_others) ... ok
+test_rest_restores_health_and_mage_barrier (test_lab4.Lab4Tests.test_rest_restores_health_and_mage_barrier) ... ok
+test_strategy_decisions_at_health_thresholds (test_lab4.Lab4Tests.test_strategy_decisions_at_health_thresholds) ... ok
+test_unsubscribe_during_notification_does_not_skip_next_listener (test_lab4.Lab4Tests.test_unsubscribe_during_notification_does_not_skip_next_listener) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.201s
+Ran 50 tests in 0.837s
 
 OK
+
+Код завершения: 0

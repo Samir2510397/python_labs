@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 from .combat.battle_event import BattleEvent
 from .combat.battle_report import BattleReport
 from .combat.event_type import EventType
@@ -9,6 +10,7 @@ from .hero.hero import Hero
 from .item.item import Item
 from .world.expedition_report import ExpeditionReport
 from .world.rewards import Rewards
+
 
 # весь вывод в консоль собран здесь
 class ConsoleView:
@@ -31,6 +33,13 @@ class ConsoleView:
         )
         print("  Оружие: " + self.describe(hero.weapon))
         print("  Броня:  " + self.describe(hero.armor))
+
+        if hero.achievements:
+            print("  Достижения: " + ", ".join(a.display_name for a in hero.achievements))
+
+    def summarize(self, report: ExpeditionReport, location_name: str, tactic_name: str) -> str:
+        result = "победа" if report.battle.outcome == Outcome.VICTORY else "поражение"
+        return f'{location_name}, {report.battle.enemy.name}, тактика "{tactic_name}": {result}'
 
     def print_report(self, report: ExpeditionReport, location_name: str) -> None:
         battle = report.battle
@@ -56,6 +65,16 @@ class ConsoleView:
                 f"[раунд {event.round}] {source.name} -> {target.name}: КРИТ! {event.amount} урона, "
                 f"осталось {event.target_health_after}/{target.max_health}"
             )
+        elif event.type == EventType.EVADE:
+            print(f"[раунд {event.round}] {source.name} -> {target.name}: промах, {target.name} уклоняется")
+        elif event.type == EventType.ABSORB:
+            print(
+                f"[раунд {event.round}] {source.name} -> {target.name}: барьер поглощает {event.amount} урона"
+            )
+        elif event.type == EventType.POWER_STRIKE:
+            print(f"[раунд {event.round}] {source.name} бьет в полную силу")
+        elif event.type == EventType.DEFEND:
+            print(f"[раунд {event.round}] {source.name} уходит в оборону")
         elif event.type == EventType.DEATH:
             print(f"{target.name} повержен!")
 
