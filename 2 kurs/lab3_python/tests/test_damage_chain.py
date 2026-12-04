@@ -1,4 +1,3 @@
-"""Поведенческий паттерн: прохождение цепочки, её остановка и запас барьера."""
 from unittest.mock import create_autospec, patch
 
 import pytest

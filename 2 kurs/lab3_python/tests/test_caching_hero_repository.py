@@ -1,4 +1,3 @@
-"""Шаг 4: структурный паттерн Proxy изолирован от файловой системы."""
 from unittest.mock import create_autospec
 
 import pytest

@@ -1,4 +1,3 @@
-"""Порождающий паттерн Singleton: все обращения возвращают один объект."""
 import pytest
 
 from labs.lab3.core.dice import Dice
