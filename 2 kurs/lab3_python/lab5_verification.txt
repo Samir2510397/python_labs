@@ -1,0 +1,235 @@
+Лабораторная №5 — фактические проверки, 04.12.2026
+Среда: Windows, Python 3.13.7, pytest 9.0.1; отдельная .venv.
+
+1. Singleton: Dice
+Команда: python -m pytest tests/test_dice.py -v --color=no
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.0.1, pluggy-1.7.0 -- C:\Users\Samir\OneDrive\Документы\ChatGPT\прога\lab3_python\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Samir\OneDrive\Документы\ChatGPT\прога\lab3_python
+configfile: pytest.ini
+collecting ... collected 11 items
+
+tests/test_dice.py::TestDice::test_returns_same_instance PASSED          [  9%]
+tests/test_dice.py::TestDice::test_rolls_stay_within_bounds[1-6] PASSED  [ 18%]
+tests/test_dice.py::TestDice::test_rolls_stay_within_bounds[-6--1] PASSED [ 27%]
+tests/test_dice.py::TestDice::test_rolls_stay_within_bounds[-3-3] PASSED [ 36%]
+tests/test_dice.py::TestDice::test_equal_bounds_return_only_value PASSED [ 45%]
+tests/test_dice.py::TestDice::test_handles_certain_outcomes[0.0-False] PASSED [ 54%]
+tests/test_dice.py::TestDice::test_handles_certain_outcomes[1.0-True] PASSED [ 63%]
+tests/test_dice.py::TestDice::test_picks_only_element PASSED             [ 72%]
+tests/test_dice.py::TestDice::test_picks_element_from_list PASSED        [ 81%]
+tests/test_dice.py::TestDice::test_reseed_repeats_sequence PASSED        [ 90%]
+tests/test_dice.py::TestDice::test_next_seed_stays_within_documented_range PASSED [100%]
+
+============================= 11 passed in 0.08s ==============================
+Код завершения: 0
+
+2. Barrier: equivalence classes and boundaries
+Команда: python -m pytest tests/test_barrier_handler.py -v --color=no
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.0.1, pluggy-1.7.0 -- C:\Users\Samir\OneDrive\Документы\ChatGPT\прога\lab3_python\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Samir\OneDrive\Документы\ChatGPT\прога\lab3_python
+configfile: pytest.ini
+collecting ... collected 9 items
+
+tests/test_barrier_handler.py::TestBarrierHandler::test_handles_damage_boundaries[0-0-0] PASSED [ 11%]
+tests/test_barrier_handler.py::TestBarrierHandler::test_handles_damage_boundaries[10-10-0] PASSED [ 22%]
+tests/test_barrier_handler.py::TestBarrierHandler::test_handles_damage_boundaries[29-29-0] PASSED [ 33%]
+tests/test_barrier_handler.py::TestBarrierHandler::test_handles_damage_boundaries[30-30-0] PASSED [ 44%]
+tests/test_barrier_handler.py::TestBarrierHandler::test_handles_damage_boundaries[31-30-1] PASSED [ 55%]
+tests/test_barrier_handler.py::TestBarrierHandler::test_handles_damage_boundaries[40-30-10] PASSED [ 66%]
+tests/test_barrier_handler.py::TestBarrierHandler::test_spends_capacity_across_hits PASSED [ 77%]
+tests/test_barrier_handler.py::TestBarrierHandler::test_zero_damage_does_not_spend_capacity PASSED [ 88%]
+tests/test_barrier_handler.py::TestBarrierHandler::test_forwards_same_damage_to_next_handler PASSED [100%]
+
+============================== 9 passed in 0.14s ==============================
+Код завершения: 0
+
+3. Evasion: mocks and full defense chain
+Команда: python -m pytest tests/test_evasion_handler.py tests/test_damage_chain.py -v --color=no
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.0.1, pluggy-1.7.0 -- C:\Users\Samir\OneDrive\Документы\ChatGPT\прога\lab3_python\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Samir\OneDrive\Документы\ChatGPT\прога\lab3_python
+configfile: pytest.ini
+collecting ... collected 4 items
+
+tests/test_evasion_handler.py::TestEvasionHandler::test_evades_and_stops_chain PASSED [ 25%]
+tests/test_evasion_handler.py::TestEvasionHandler::test_forwards_damage_when_roll_fails PASSED [ 50%]
+tests/test_damage_chain.py::TestDamageChain::test_damage_passes_through_all_handlers_in_order PASSED [ 75%]
+tests/test_damage_chain.py::TestDamageChain::test_evasion_preserves_barrier_for_next_hit PASSED [100%]
+
+============================== 4 passed in 0.16s ==============================
+Код завершения: 0
+
+4. Proxy: caching repository
+Команда: python -m pytest tests/test_caching_hero_repository.py -v --color=no
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.0.1, pluggy-1.7.0 -- C:\Users\Samir\OneDrive\Документы\ChatGPT\прога\lab3_python\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Samir\OneDrive\Документы\ChatGPT\прога\lab3_python
+configfile: pytest.ini
+collecting ... collected 6 items
+
+tests/test_caching_hero_repository.py::TestCachingHeroRepository::test_loads_lazily PASSED [ 16%]
+tests/test_caching_hero_repository.py::TestCachingHeroRepository::test_reads_storage_only_once PASSED [ 33%]
+tests/test_caching_hero_repository.py::TestCachingHeroRepository::test_caches_empty_storage PASSED [ 50%]
+tests/test_caching_hero_repository.py::TestCachingHeroRepository::test_saves_to_storage_and_updates_cache PASSED [ 66%]
+tests/test_caching_hero_repository.py::TestCachingHeroRepository::test_find_all_returns_independent_list_with_cached_objects PASSED [ 83%]
+tests/test_caching_hero_repository.py::TestCachingHeroRepository::test_save_failure_does_not_replace_cached_hero PASSED [100%]
+
+============================== 6 passed in 0.15s ==============================
+Код завершения: 0
+
+5. Integration: JSON repository
+Команда: python -m pytest tests/test_file_hero_repository.py -v --color=no
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.0.1, pluggy-1.7.0 -- C:\Users\Samir\OneDrive\Документы\ChatGPT\прога\lab3_python\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Samir\OneDrive\Документы\ChatGPT\прога\lab3_python
+configfile: pytest.ini
+collecting ... collected 5 items
+
+tests/test_file_hero_repository.py::TestFileHeroRepository::test_restores_hero_through_new_repository PASSED [ 20%]
+tests/test_file_hero_repository.py::TestFileHeroRepository::test_missing_file_means_empty_storage PASSED [ 40%]
+tests/test_file_hero_repository.py::TestFileHeroRepository::test_restores_enchanted_equipment_and_inventory PASSED [ 60%]
+tests/test_file_hero_repository.py::TestFileHeroRepository::test_update_preserves_other_saved_heroes PASSED [ 80%]
+tests/test_file_hero_repository.py::TestFileHeroRepository::test_corrupt_json_is_not_silently_overwritten PASSED [100%]
+
+============================== 5 passed in 0.11s ==============================
+Код завершения: 0
+
+6. Additional: Adapter and smoke
+Команда: python -m pytest tests/test_haunted_weapon.py tests/test_smoke.py -v --color=no
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.0.1, pluggy-1.7.0 -- C:\Users\Samir\OneDrive\Документы\ChatGPT\прога\lab3_python\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Samir\OneDrive\Документы\ChatGPT\прога\lab3_python
+configfile: pytest.ini
+collecting ... collected 4 items
+
+tests/test_haunted_weapon.py::TestHauntedWeapon::test_delegates_hit_to_weapon_without_losing_critical PASSED [ 25%]
+tests/test_haunted_weapon.py::TestHauntedWeapon::test_derives_enemy_stats_from_weapon PASSED [ 50%]
+tests/test_haunted_weapon.py::TestHauntedWeapon::test_adapter_owns_health_and_limits_it_to_zero PASSED [ 75%]
+tests/test_smoke.py::TestSmoke::test_demo_runs_and_shows_all_patterns PASSED [100%]
+
+============================== 4 passed in 0.48s ==============================
+Код завершения: 0
+
+7. Complete suite: laboratories 3, 4 and 5
+Команда: python -m pytest -v --color=no --junitxml=test-results/lab5.xml
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.0.1, pluggy-1.7.0 -- C:\Users\Samir\OneDrive\Документы\ChatGPT\прога\lab3_python\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Samir\OneDrive\Документы\ChatGPT\прога\lab3_python
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 89 items
+
+tests/test_barrier_handler.py::TestBarrierHandler::test_handles_damage_boundaries[0-0-0] PASSED [  1%]
+tests/test_barrier_handler.py::TestBarrierHandler::test_handles_damage_boundaries[10-10-0] PASSED [  2%]
+tests/test_barrier_handler.py::TestBarrierHandler::test_handles_damage_boundaries[29-29-0] PASSED [  3%]
+tests/test_barrier_handler.py::TestBarrierHandler::test_handles_damage_boundaries[30-30-0] PASSED [  4%]
+tests/test_barrier_handler.py::TestBarrierHandler::test_handles_damage_boundaries[31-30-1] PASSED [  5%]
+tests/test_barrier_handler.py::TestBarrierHandler::test_handles_damage_boundaries[40-30-10] PASSED [  6%]
+tests/test_barrier_handler.py::TestBarrierHandler::test_spends_capacity_across_hits PASSED [  7%]
+tests/test_barrier_handler.py::TestBarrierHandler::test_zero_damage_does_not_spend_capacity PASSED [  8%]
+tests/test_barrier_handler.py::TestBarrierHandler::test_forwards_same_damage_to_next_handler PASSED [ 10%]
+tests/test_caching_hero_repository.py::TestCachingHeroRepository::test_loads_lazily PASSED [ 11%]
+tests/test_caching_hero_repository.py::TestCachingHeroRepository::test_reads_storage_only_once PASSED [ 12%]
+tests/test_caching_hero_repository.py::TestCachingHeroRepository::test_caches_empty_storage PASSED [ 13%]
+tests/test_caching_hero_repository.py::TestCachingHeroRepository::test_saves_to_storage_and_updates_cache PASSED [ 14%]
+tests/test_caching_hero_repository.py::TestCachingHeroRepository::test_find_all_returns_independent_list_with_cached_objects PASSED [ 15%]
+tests/test_caching_hero_repository.py::TestCachingHeroRepository::test_save_failure_does_not_replace_cached_hero PASSED [ 16%]
+tests/test_damage_chain.py::TestDamageChain::test_damage_passes_through_all_handlers_in_order PASSED [ 17%]
+tests/test_damage_chain.py::TestDamageChain::test_evasion_preserves_barrier_for_next_hit PASSED [ 19%]
+tests/test_dice.py::TestDice::test_returns_same_instance PASSED          [ 20%]
+tests/test_dice.py::TestDice::test_rolls_stay_within_bounds[1-6] PASSED  [ 21%]
+tests/test_dice.py::TestDice::test_rolls_stay_within_bounds[-6--1] PASSED [ 22%]
+tests/test_dice.py::TestDice::test_rolls_stay_within_bounds[-3-3] PASSED [ 23%]
+tests/test_dice.py::TestDice::test_equal_bounds_return_only_value PASSED [ 24%]
+tests/test_dice.py::TestDice::test_handles_certain_outcomes[0.0-False] PASSED [ 25%]
+tests/test_dice.py::TestDice::test_handles_certain_outcomes[1.0-True] PASSED [ 26%]
+tests/test_dice.py::TestDice::test_picks_only_element PASSED             [ 28%]
+tests/test_dice.py::TestDice::test_picks_element_from_list PASSED        [ 29%]
+tests/test_dice.py::TestDice::test_reseed_repeats_sequence PASSED        [ 30%]
+tests/test_dice.py::TestDice::test_next_seed_stays_within_documented_range PASSED [ 31%]
+tests/test_evasion_handler.py::TestEvasionHandler::test_evades_and_stops_chain PASSED [ 32%]
+tests/test_evasion_handler.py::TestEvasionHandler::test_forwards_damage_when_roll_fails PASSED [ 33%]
+tests/test_file_hero_repository.py::TestFileHeroRepository::test_restores_hero_through_new_repository PASSED [ 34%]
+tests/test_file_hero_repository.py::TestFileHeroRepository::test_missing_file_means_empty_storage PASSED [ 35%]
+tests/test_file_hero_repository.py::TestFileHeroRepository::test_restores_enchanted_equipment_and_inventory PASSED [ 37%]
+tests/test_file_hero_repository.py::TestFileHeroRepository::test_update_preserves_other_saved_heroes PASSED [ 38%]
+tests/test_file_hero_repository.py::TestFileHeroRepository::test_corrupt_json_is_not_silently_overwritten PASSED [ 39%]
+tests/test_haunted_weapon.py::TestHauntedWeapon::test_delegates_hit_to_weapon_without_losing_critical PASSED [ 40%]
+tests/test_haunted_weapon.py::TestHauntedWeapon::test_derives_enemy_stats_from_weapon PASSED [ 41%]
+tests/test_haunted_weapon.py::TestHauntedWeapon::test_adapter_owns_health_and_limits_it_to_zero PASSED [ 42%]
+tests/test_lab3.py::Lab3Tests::test_abstract_factory_families
+tests/test_lab3.py::Lab3Tests::test_abstract_factory_families PASSED     [ 43%]
+tests/test_lab3.py::Lab3Tests::test_builder_defaults_and_formulas PASSED [ 44%]
+tests/test_lab3.py::Lab3Tests::test_builder_rejects_invalid_fields
+tests/test_lab3.py::Lab3Tests::test_builder_rejects_invalid_fields PASSED [ 46%]
+tests/test_lab3.py::Lab3Tests::test_console_creation_expedition_and_exit PASSED [ 47%]
+tests/test_lab3.py::Lab3Tests::test_defeat_loses_half_gold PASSED        [ 48%]
+tests/test_lab3.py::Lab3Tests::test_defense_cap_and_minimum_damage PASSED [ 49%]
+tests/test_lab3.py::Lab3Tests::test_dice_reseed_repeats_sequence PASSED  [ 50%]
+tests/test_lab3.py::Lab3Tests::test_enchantment_is_frozen PASSED         [ 51%]
+tests/test_lab3.py::Lab3Tests::test_equipment_returns_old_item_to_inventory PASSED [ 52%]
+tests/test_lab3.py::Lab3Tests::test_expedition_is_reproducible_for_same_initial_state PASSED [ 53%]
+tests/test_lab3.py::Lab3Tests::test_experience_can_raise_multiple_levels PASSED [ 55%]
+tests/test_lab3.py::Lab3Tests::test_factory_method_creates_different_enemies
+tests/test_lab3.py::Lab3Tests::test_factory_method_creates_different_enemies PASSED [ 56%]
+tests/test_lab3.py::Lab3Tests::test_insufficient_funds_leave_state_unchanged PASSED [ 57%]
+tests/test_lab3.py::Lab3Tests::test_merchant_buy_sell_and_equipped_rejection PASSED [ 58%]
+tests/test_lab3.py::Lab3Tests::test_progression_from_start_to_dragon_victory PASSED [ 59%]
+tests/test_lab3.py::Lab3Tests::test_prototype_isolates_enchantments PASSED [ 60%]
+tests/test_lab3.py::Lab3Tests::test_singleton_identity PASSED            [ 61%]
+tests/test_lab3.py::Lab3Tests::test_unknown_codes_raise
+tests/test_lab3.py::Lab3Tests::test_unknown_codes_raise PASSED           [ 62%]
+tests/test_lab3.py::Lab3Tests::test_victory_rewards_and_death_events PASSED [ 64%]
+tests/test_lab3.py::Lab3Tests::test_wrong_enchantment_rejected PASSED    [ 65%]
+tests/test_lab4.py::Lab4Tests::test_achievements_unlock_all_conditions_without_duplicates PASSED [ 66%]
+tests/test_lab4.py::Lab4Tests::test_adapter_delegates_weapon_hit_and_adds_enemy_state PASSED [ 67%]
+tests/test_lab4.py::Lab4Tests::test_armored_dragon_applies_both_layers_of_defense PASSED [ 68%]
+tests/test_lab4.py::Lab4Tests::test_armored_enemy_handles_zero_and_rejects_negative PASSED [ 69%]
+tests/test_lab4.py::Lab4Tests::test_battle_records_absorption_and_evasion PASSED [ 70%]
+tests/test_lab4.py::Lab4Tests::test_battle_uses_strategy_and_emits_action_events PASSED [ 71%]
+tests/test_lab4.py::Lab4Tests::test_chain_armor_then_barrier_depletes_across_hits PASSED [ 73%]
+tests/test_lab4.py::Lab4Tests::test_console_save_resume_and_journal PASSED [ 74%]
+tests/test_lab4.py::Lab4Tests::test_equipping_armor_rebuilds_defense PASSED [ 75%]
+tests/test_lab4.py::Lab4Tests::test_evasion_stops_chain_and_preserves_barrier PASSED [ 76%]
+tests/test_lab4.py::Lab4Tests::test_expedition_retains_selected_tactic PASSED [ 77%]
+tests/test_lab4.py::Lab4Tests::test_facade_create_duplicate_and_unknown_codes PASSED [ 78%]
+tests/test_lab4.py::Lab4Tests::test_facade_defeat_persists_penalty_and_journal PASSED [ 79%]
+tests/test_lab4.py::Lab4Tests::test_facade_expedition_notifies_and_persists_achievements PASSED [ 80%]
+tests/test_lab4.py::Lab4Tests::test_facade_level_up_notifies_once_in_journal PASSED [ 82%]
+tests/test_lab4.py::Lab4Tests::test_facade_trade_and_equipment_survive_restart PASSED [ 83%]
+tests/test_lab4.py::Lab4Tests::test_journal_keeps_heroes_separate_and_returns_tuple PASSED [ 84%]
+tests/test_lab4.py::Lab4Tests::test_legendary_windfury_composes_damage_crit_and_rewards PASSED [ 85%]
+tests/test_lab4.py::Lab4Tests::test_level_unlocks_class_defense_on_rest
+tests/test_lab4.py::Lab4Tests::test_level_unlocks_class_defense_on_rest PASSED [ 86%]
+tests/test_lab4.py::Lab4Tests::test_location_combines_elite_modifiers PASSED [ 87%]
+tests/test_lab4.py::Lab4Tests::test_manor_adapts_each_weapon_from_catalog
+tests/test_lab4.py::Lab4Tests::test_manor_adapts_each_weapon_from_catalog PASSED [ 88%]
+tests/test_lab4.py::Lab4Tests::test_proxy_loads_lazily_once_and_keeps_object_identity PASSED [ 89%]
+tests/test_lab4.py::Lab4Tests::test_proxy_save_updates_file_and_cache PASSED [ 91%]
+tests/test_lab4.py::Lab4Tests::test_publisher_filters_events_and_unsubscribes PASSED [ 92%]
+tests/test_lab4.py::Lab4Tests::test_repository_missing_empty_and_invalid_files
+tests/test_lab4.py::Lab4Tests::test_repository_missing_empty_and_invalid_files PASSED [ 93%]
+tests/test_lab4.py::Lab4Tests::test_repository_round_trip_including_enchantments_and_achievements PASSED [ 94%]
+tests/test_lab4.py::Lab4Tests::test_repository_updates_one_hero_and_preserves_others PASSED [ 95%]
+tests/test_lab4.py::Lab4Tests::test_rest_restores_health_and_mage_barrier PASSED [ 96%]
+tests/test_lab4.py::Lab4Tests::test_strategy_decisions_at_health_thresholds PASSED [ 97%]
+tests/test_lab4.py::Lab4Tests::test_unsubscribe_during_notification_does_not_skip_next_listener PASSED [ 98%]
+tests/test_smoke.py::TestSmoke::test_demo_runs_and_shows_all_patterns PASSED [100%]
+
+- generated xml file: C:\Users\Samir\OneDrive\Документы\ChatGPT\прога\lab3_python\test-results\lab5.xml -
+=================== 89 passed, 23 subtests passed in 2.02s ====================
+Код завершения: 0
+
+Синтаксис тестов совместим с Python 3.12: OK.
+GitHub Actions подготовлен; удалённый запуск в этот отчёт не входит.
+
+Проверка после переноса в исходный python_labs: 89 passed, 23 subtests passed; код завершения 0.
