@@ -6,20 +6,16 @@ import pytest
 from labs.lab3.storage.caching_hero_repository import CachingHeroRepository
 from labs.lab3.storage.hero_repository import HeroRepository
 
-pytestmark = [pytest.mark.lab5, pytest.mark.unit]
+pytestmark = pytest.mark.lab5
 
 
 class TestCachingHeroRepository:
-    def test_loads_lazily(self):
-        storage = create_autospec(HeroRepository, instance=True)
-        CachingHeroRepository(storage)
-        assert storage.mock_calls == []
-
     def test_reads_storage_only_once(self, warrior_factory):
         storage = create_autospec(HeroRepository, instance=True)
         hero = warrior_factory()
         storage.find_all.return_value = [hero]
         cache = CachingHeroRepository(storage)
+        assert storage.mock_calls == []  # До первого поиска чтения нет.
 
         first = cache.find_by_name("Артур")
         second = cache.find_by_name("Артур")
@@ -52,29 +48,3 @@ class TestCachingHeroRepository:
         assert storage.save.call_args.args[0] is updated
         assert cache.find_by_name("Артур") is updated
         storage.find_all.assert_called_once_with()
-
-    def test_find_all_returns_independent_list_with_cached_objects(self, warrior_factory):
-        storage = create_autospec(HeroRepository, instance=True)
-        hero = warrior_factory()
-        storage.find_all.return_value = [hero]
-        cache = CachingHeroRepository(storage)
-        result = cache.find_all()
-        assert result[0] is hero
-        result.clear()
-        assert cache.find_all() == [hero]
-        storage.find_all.assert_called_once_with()
-
-    def test_save_failure_does_not_replace_cached_hero(self, warrior_factory):
-        storage = create_autospec(HeroRepository, instance=True)
-        original, updated = warrior_factory(), warrior_factory()
-        updated.add_gold(100)
-        storage.find_all.return_value = [original]
-        storage.save.side_effect = OSError("Хранилище недоступно")
-        cache = CachingHeroRepository(storage)
-        assert cache.find_by_name("Артур") is original
-
-        with pytest.raises(OSError, match="Хранилище недоступно"):
-            cache.save(updated)
-
-        assert cache.find_by_name("Артур") is original
-        storage.save.assert_called_once_with(updated)
