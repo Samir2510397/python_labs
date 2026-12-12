@@ -1,7 +1,9 @@
 from ..combat.hit import Hit
 from ..core.dice import Dice
 from .weapon import Weapon
+
 CRITICAL_MULTIPLIER = 2
+
 
 class Bow(Weapon):
 
@@ -14,6 +16,10 @@ class Bow(Weapon):
             return Hit(self.damage * CRITICAL_MULTIPLIER, True)
 
         return Hit(self.damage, False)
+
+    @property
+    def critical_chance(self) -> float:
+        return self._critical_chance
 
     @property
     def description(self) -> str:
