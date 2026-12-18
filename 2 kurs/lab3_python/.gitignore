@@ -4,3 +4,5 @@ __pycache__/
 saves/
 .pytest_cache/
 test-results/
+*.sqlite
+*.sqlite-*
